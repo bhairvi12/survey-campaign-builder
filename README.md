@@ -2,7 +2,7 @@
 
 A popup/modal survey builder (think in-app survey tools). Configure a campaign in the **Content** and **Styling** tabs and watch a **live mobile preview** update instantly. No Save button.
 
-**Live demo:** _add your Vercel/Netlify URL here_ · **Repository:** _add your GitHub URL here_
+**Live demo:** https://survey-campaign-builder-delta.vercel.app/ **Repository:**https://github.com/bhairvi12/survey-campaign-builder
 
 ## Features
 
@@ -25,30 +25,78 @@ npm install
 npm run dev          # http://localhost:5173
 npm run build        # production build in dist/
 npm run lint
-npm run test:store   # state logic checks
-npm run test:render  # server-render smoke test
 ```
 
-Deploy: import the repo in Vercel or Netlify (build `npm run build`, output `dist`).
 
-## Folder structure
+## Project Structure
 
-```
+```text
 src/
-  components/
-    layout/    Header, Tabs, SplitPane
-    controls/  ColorField, SliderField, ToggleField, SegmentedControl, TypographyEditor,
-               BoxSpacingInput, FileUpload, Accordion, Field
-    content/   IntroSection, QuestionCard, OptionsEditor, LogicEditor, ThankYouEditor, ContentTab
-    styling/   AppearancePanel, TypographyPanel, OptionStylePanel, CommentStylePanel,
-               CtaPanel, CrossPanel, ThankYouStylePanel, PresetsBar, fields, StylingTab
-    preview/   PhoneFrame, MockAppScreen, SurveyModal, QuestionView, ThankYouView,
-               CrossButton, PreviewPanel
-  store/       useCampaignStore.js
-  constants/   defaultState.js, fonts.js, crossStyles.js, presets.js
-  utils/       styleHelpers.js, validators.js, media.js
-scripts/       verify-store.mjs, smoke-render.mjs
+├── components/
+│   ├── layout/
+│   │   ├── Header.jsx
+│   │   ├── Tabs.jsx
+│   │   └── SplitPane.jsx
+│   │
+│   ├── controls/
+│   │   ├── ColorField.jsx
+│   │   ├── SliderField.jsx
+│   │   ├── ToggleField.jsx
+│   │   ├── SegmentedControl.jsx
+│   │   ├── TypographyEditor.jsx
+│   │   ├── BoxSpacingInput.jsx
+│   │   ├── FileUpload.jsx
+│   │   ├── Accordion.jsx
+│   │   └── Field.jsx
+│   │
+│   ├── content/
+│   │   ├── IntroSection.jsx
+│   │   ├── QuestionCard.jsx
+│   │   ├── OptionsEditor.jsx
+│   │   ├── LogicEditor.jsx
+│   │   ├── ThankYouEditor.jsx
+│   │   └── ContentTab.jsx
+│   │
+│   ├── styling/
+│   │   ├── AppearancePanel.jsx
+│   │   ├── TypographyPanel.jsx
+│   │   ├── OptionStylePanel.jsx
+│   │   ├── CommentStylePanel.jsx
+│   │   ├── CtaPanel.jsx
+│   │   ├── CrossPanel.jsx
+│   │   ├── ThankYouStylePanel.jsx
+│   │   ├── PresetsBar.jsx
+│   │   ├── fields/
+│   │   └── StylingTab.jsx
+│   │
+│   └── preview/
+│       ├── PhoneFrame.jsx
+│       ├── MockAppScreen.jsx
+│       ├── SurveyModal.jsx
+│       ├── QuestionView.jsx
+│       ├── ThankYouView.jsx
+│       ├── CrossButton.jsx
+│       └── PreviewPanel.jsx
+│
+├── store/
+│   └── useCampaignStore.js
+│
+├── constants/
+│   ├── defaultState.js
+│   ├── fonts.js
+│   ├── crossStyles.js
+│   └── presets.js
+│
+└── utils/
+    ├── styleHelpers.js
+    ├── validators.js
+    └── media.js
+
+scripts/
+├── verify-store.mjs
+└── smoke-render.mjs
 ```
+
 
 ## Architecture
 
@@ -66,5 +114,4 @@ scripts/       verify-store.mjs, smoke-render.mjs
 - Bold sets weight to 700 (weight select is disabled while Bold is on).
 - Option "Alternative" layout puts the bullet on the right.
 - Display delay applies on load and on Replay.
-- Not done: automated browser tests, screenshots, and deployment (add after you deploy).
 
